@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mood Ring</title>
+  <meta name="description" content="Type freely for 60 seconds, get a mood visualization from your word patterns.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mood Ring</h1>
+      <p>Write freely for 60 seconds. See what your words reveal.</p>
+    </header>
+
+    <div id="writing-phase">
+      <!-- Timer -->
+      <div class="timer-wrap">
+        <svg class="timer-svg" viewBox="0 0 100 100">
+          <circle class="timer-ring-bg" cx="50" cy="50" r="44"/>
+          <circle class="timer-ring-progress" id="timer-ring" cx="50" cy="50" r="44"/>
+        </svg>
+        <span class="timer-text" id="timer">1:00</span>
+      </div>
+
+      <!-- Input -->
+      <div class="input-area">
+        <textarea id="input-text" placeholder="What's on your mind? Start typing..." disabled></textarea>
+        <div class="input-meta">
+          <span class="word-count" id="word-count">0 words</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button class="btn-primary" id="start-btn">Start Writing</button>
+        <button class="btn-primary hidden" id="reveal-btn">Reveal Mood</button>
+      </div>
+
+      <!-- Examples -->
+      <p class="examples-label" id="examples-label">Or try an example</p>
+      <div class="examples" id="examples"></div>
+    </div>
+
+    <div id="result-phase" class="result-phase hidden">
+      <div class="ring-container">
+        <canvas id="mood-canvas"></canvas>
+      </div>
+
+      <div class="profile-card" id="profile-card"></div>
+
+      <div class="pace-section">
+        <canvas id="pace-canvas"></canvas>
+      </div>
+
+      <div class="reset-wrap">
+        <button class="btn-secondary" id="reset-btn">Try Again</button>
+      </div>
+    </div>
+
+    <footer>
+      <a href="https://github.com/Noontech-ops/mood-ring">GitHub</a>
+    </footer>
+  </div>
+
+  <script src="analyzer.js"></script>
+  <script src="visualizer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
